@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - EASE Shopping</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-black: #2c2c2c;
+            --secondary-gray: #757575;
+            --light-gray: #fff5f7;
+            --white: #e3ccd9;
+            --accent-gold: #dda3b6;
+            --border-color: #ffe6ed;
+            --success-green: #27ae60;
+            --error-red: #e16e9e;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary-black);
+            background: #f5f5f5;
+            overflow-x: hidden;
+        }
+
+        /* ============ MOBILE HEADER ============ */
+        .mobile-header {
+            background: var(--white);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-black);
+            padding: 5px;
+        }
+
+        .save-btn {
+            background: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--primary-black);
+            padding: 8px 0;
+        }
+
+        .page-title-mobile {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            padding: 20px;
+            background: var(--white);
+        }
+
+        /* ============ PROFILE PHOTO SECTION ============ */
+        .profile-photo-section {
+            background: var(--white);
+            padding: 40px 20px;
+            text-align: center;
+            margin-bottom: 2px;
+        }
+
+        .profile-photo-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+        }
+
+        .profile-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--border-color);
+        }
+
+        .edit-photo-btn {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-black);
+            color: var(--white);
+            border: 3px solid var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .edit-photo-btn:hover {
+            background: var(--secondary-gray);
+            transform: scale(1.1);
+        }
+
+        .profile-photo-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--primary-black);
+        }
+
+        /* ============ PROFILE SECTIONS ============ */
+        .profile-section {
+            background: var(--white);
+            margin-bottom: 2px;
+        }
+
+        .section-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--secondary-gray);
+            padding: 20px 20px 10px;
+        }
+
+        .profile-item {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .profile-item:hover {
+            background: var(--light-gray);
+        }
+
+        .profile-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-content {
+            flex: 1;
+        }
+
+        .item-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: var(--primary-black);
+            margin-bottom: 5px;
+        }
+
+        .item-value {
+            font-size: 0.95rem;
+            color: var(--primary-black);
+        }
+
+        .item-arrow {
+            color: var(--secondary-gray);
+            font-size: 1.2rem;
+            margin-left: 15px;
+        }
+
+        /* ============ SETTINGS SECTION ============ */
+        .settings-item {
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .settings-item:last-child {
+            border-bottom: none;
+        }
+
+        .settings-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .settings-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: var(--primary-black);
+        }
+
+        .settings-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .settings-label {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary-black);
+            margin-bottom: 3px;
+        }
+
+        .settings-description {
+            font-size: 0.85rem;
+            color: var(--secondary-gray);
+        }
+
+        /* Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 28px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 28px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-slider {
+            background-color: var(--primary-black);
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(22px);
+        }
+
+        /* ============ ORDER HISTORY ============ */
+        .order-card {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .order-card:hover {
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .order-number {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .order-status {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .order-status.delivered {
+            background: #e8f5e9;
+            color: var(--success-green);
+        }
+
+        .order-status.processing {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+
+        .order-status.shipped {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .order-items {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .order-item-image {
+            width: 60px;
+            height: 80px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .order-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .order-date {
+            font-size: 0.85rem;
+            color: var(--secondary-gray);
+        }
+
+        .order-total {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* ============ MODAL ============ */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 9998;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            position: fixed;
+            bottom: -100%;
+            left: 0;
+            width: 100%;
+            background: var(--white);
+            border-radius: 20px 20px 0 0;
+            z-index: 9999;
+            transition: bottom 0.3s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            bottom: 0;
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: var(--white);
+            z-index: 10;
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-black);
+            padding: 5px;
+        }
+
+        .modal-content {
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            display: block;
+            color: var(--primary-black);
+        }
+
+        .form-input,
+        .form-textarea,
+        .form-select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: var(--primary-black);
+            box-shadow: 0 0 0 3px rgba(44, 44, 44, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .modal-actions {
+            padding: 20px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            gap: 10px;
+            position: sticky;
+            bottom: 0;
+            background: var(--white);
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: var(--primary-black);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-gray);
+        }
+
+        .btn-secondary {
+            background: var(--light-gray);
+            color: var(--primary-black);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border-color);
+        }
+
+        /* ============ LOGOUT SECTION ============ */
+        .logout-section {
+            padding: 20px;
+            background: var(--white);
+            margin-bottom: 2px;
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--error-red);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .logout-btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        /* ============ DESKTOP NAV (Hidden on mobile) ============ */
+        .desktop-nav {
+            display: none;
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (min-width: 768px) {
+            body {
+                background: #f5f5f5;
+            }
+
+            .mobile-header {
+                display: none;
+            }
+
+            .desktop-nav {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 20px 80px;
+                background: var(--white);
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            }
+
+            .logo {
+                font-family: 'Playfair Display', serif;
+                font-size: 2rem;
+                font-weight: 900;
+                letter-spacing: 3px;
+                color: var(--primary-black);
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                text-decoration: none;
+            }
+
+            .logo-image {
+                width: 40px;
+                height: 40px;
+                object-fit: contain;
+            }
+
+            .nav-links {
+                display: flex;
+                list-style: none;
+                gap: 40px;
+                align-items: center;
+            }
+
+            .nav-links a {
+                text-decoration: none;
+                color: var(--primary-black);
+                font-weight: 500;
+                font-size: 0.95rem;
+                letter-spacing: 0.5px;
+                transition: color 0.3s ease;
+            }
+
+            .nav-links a:hover {
+                color: var(--secondary-gray);
+            }
+
+            .nav-actions {
+                display: flex;
+                gap: 20px;
+                align-items: center;
+            }
+
+            .page-title-mobile {
+                display: none;
+            }
+
+            .profile-container {
+                max-width: 1000px;
+                margin: 40px auto;
+                padding: 0 40px;
+            }
+
+            .desktop-page-title {
+                font-family: 'Playfair Display', serif;
+                font-size: 2.5rem;
+                font-weight: 700;
+                margin-bottom: 30px;
+            }
+
+            .profile-grid {
+                display: grid;
+                grid-template-columns: 300px 1fr;
+                gap: 30px;
+            }
+
+            .profile-sidebar {
+                background: var(--white);
+                border-radius: 12px;
+                padding: 30px;
+                height: fit-content;
+                position: sticky;
+                top: 20px;
+            }
+
+            .profile-main {
+                background: var(--white);
+                border-radius: 12px;
+                padding: 30px;
+            }
+
+            .profile-photo-section {
+                padding: 0 0 30px;
+                margin-bottom: 30px;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .profile-section {
+                margin-bottom: 0;
+            }
+
+            .section-title {
+                font-size: 1.2rem;
+                font-weight: 700;
+                margin-bottom: 20px;
+                padding: 0;
+                text-transform: none;
+                letter-spacing: 0;
+                color: var(--primary-black);
+            }
+
+            .profile-item {
+                padding: 20px;
+                margin-bottom: 15px;
+                border: 1px solid var(--border-color);
+                border-radius: 8px;
+            }
+
+            .modal {
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%) scale(0.9);
+                bottom: auto;
+                width: 90%;
+                max-width: 500px;
+                border-radius: 12px;
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+            }
+
+            .modal.active {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+                visibility: visible;
+            }
+        }
+
+        /* ============ NOTIFICATION TOAST ============ */
+        .toast {
+            position: fixed;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary-black);
+            color: var(--white);
+            padding: 15px 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            transition: bottom 0.3s ease;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.active {
+            bottom: 30px;
+        }
+
+        .toast i {
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Header -->
+    <div class="mobile-header">
+        <button class="back-btn" onclick="window.history.back()">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="save-btn" onclick="saveProfile()">Save</button>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <nav class="desktop-nav">
+        <a href="index.html" class="logo">
+            <img src="images/shopping logo.jpg" alt="EASE Logo" class="logo-image">
+            EASE
+        </a>
+       <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="products.html">products</a></li>
+             <li><a href="about.html">About Us</a></li>
+        </ul>
+        <div class="nav-actions">
+            <i class="fas fa-search search-icon"></i>
+          <a href="cart.html" style="text-decoration: none; color: inherit;">
+    <i class="fas fa-shopping-cart cart-icon"></i>
+</a>
+             <a href="profile.html" style="text-decoration: none; color: inherit;"> <i class="fas fa-user user-icon"></i></a>
+          
+           
+        </div>
+    </nav>
+
+    <!-- Page Title (Mobile) -->
+    <div class="page-title-mobile">Edit Profile</div>
+
+    <!-- Profile Container -->
+    <div class="profile-container">
+        <h1 class="desktop-page-title" style="display: none;">My Profile</h1>
+
+        <div class="profile-grid">
+            <!-- Sidebar (Desktop only) -->
+            <div class="profile-sidebar" style="display: none;">
+                <div class="profile-photo-section">
+                    <div class="profile-photo-container">
+                        <img src="images/26.jpg" alt="Profile" class="profile-photo" id="sidebarProfilePhoto">
+                        <button class="edit-photo-btn" onclick="openPhotoModal()">
+                            <i class="fas fa-camera"></i>
+                        </button>
+                    </div>
+                    <div class="profile-photo-label">PROFILE PHOTO</div>
+                </div>
+                
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 5px;" id="sidebarName">Andria Sanders</h3>
+                    <p style="color: var(--secondary-gray); font-size: 0.9rem;" id="sidebarEmail">andria@email.com</p>
+                </div>
+
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+
+            <!-- Main Content -->
+            <div class="profile-main">
+                
+                <!-- Personal Information -->
+                <div class="profile-section">
+                    <div class="section-title">Personal Information</div>
+                    <div class="profile-item" onclick="openEditModal('name')">
+                        <div class="item-content">
+                            <div class="item-label">NAME</div>
+                            <div class="item-value" id="displayName">Andria Sanders</div>
+                        </div>
+                        <i class="fas fa-chevron-right item-arrow"></i>
+                    </div>
+
+                    <div class="profile-item" onclick="openEditModal('email')">
+                        <div class="item-content">
+                            <div class="item-label">EMAIL</div>
+                            <div class="item-value" id="displayEmail">andria@email.com</div>
+                        </div>
+                        <i class="fas fa-chevron-right item-arrow"></i>
+                    </div>
+
+                    <div class="profile-item" onclick="openEditModal('phone')">
+                        <div class="item-content">
+                            <div class="item-label">PHONE</div>
+                            <div class="item-value" id="displayPhone">+1 (555) 123-4567</div>
+                        </div>
+                        <i class="fas fa-chevron-right item-arrow"></i>
+                    </div>
+
+                    <div class="profile-item" onclick="openEditModal('title')">
+                        <div class="item-content">
+                            <div class="item-label">TITLE</div>
+                            <div class="item-value" id="displayTitle">Principal Product Designer</div>
+                        </div>
+                        <i class="fas fa-chevron-right item-arrow"></i>
+                    </div>
+
+                    <div class="profile-item" onclick="openEditModal('location')">
+                        <div class="item-content">
+                            <div class="item-label">LOCATION</div>
+                            <div class="item-value" id="displayLocation">San Francisco, CA</div>
+                        </div>
+                        <i class="fas fa-chevron-right item-arrow"></i>
+                    </div>
+                </div>
+
+                <!-- Shipping Address -->
+                <div class="profile-section" style="margin-top: 30px;">
+                    <div class="section-title">Shipping Address</div>
+                    <div class="profile-item" onclick="openEditModal('address')">
+                        <div class="item-content">
+                            <div class="item-label">DEFAULT ADDRESS</div>
+                            <div class="item-value" id="displayAddress">123 Market Street, San Francisco, CA 94103</div>
+                        </div>
+                        <i class="fas fa-chevron-right item-arrow"></i>
+                    </div>
+
+                    <div class="profile-item" onclick="openEditModal('secondary-address')">
+                        <div class="item-content">
+                            <div class="item-label">SECONDARY ADDRESS</div>
+                            <div class="item-value" id="displaySecondaryAddress">Not set</div>
+                        </div>
+                        <i class="fas fa-chevron-right item-arrow"></i>
+                    </div>
+                </div>
+
+                <!-- Payment Methods -->
+                <div class="profile-section" style="margin-top: 30px;">
+                    <div class="section-title">Payment Methods</div>
+                    <div class="profile-item" onclick="openEditModal('card')">
+                        <div class="item-content">
+                            <div class="item-label">PRIMARY CARD</div>
+                            <div class="item-value" id="displayCard">•••• •••• •••• 4242</div>
+                        </div>
+                        <i class="fas fa-chevron-right item-arrow"></i>
+                    </div>
+                </div>
+
+                <!-- Order History -->
+                <div class="profile-section" style="margin-top: 30px;">
+                    <div class="section-title">Recent Orders</div>
+                    
+                    <div class="order-card">
+                        <div class="order-header">
+                            <span class="order-number">#ORD-2024-1234</span>
+                            <span class="order-status delivered">Delivered</span>
+                        </div>
+                        <div class="order-items">
+                            <img src="images/48.jpg" alt="Product" class="order-item-image">
+                            <img src="images/swea.jpg" alt="Product" class="order-item-image">
+                            <img src="images/red.jpg" alt="Product" class="order-item-image">
+                        </div>
+                        <div class="order-footer">
+                            <span class="order-date">Jan 25, 2024</span>
+                            <span class="order-total">$428.00</span>
+                        </div>
+                    </div>
+
+                    <div class="order-card">
+                        <div class="order-header">
+                            <span class="order-number">#ORD-2024-1235</span>
+                            <span class="order-status processing">Processing</span>
+                        </div>
+                        <div class="order-items">
+                            <img src="images/29.jpg" alt="Product" class="order-item-image">
+                            <img src="images/bla.jpg" alt="Product" class="order-item-image">
+                        </div>
+                        <div class="order-footer">
+                            <span class="order-date">Jan 28, 2024</span>
+                            <span class="order-total">$315.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings -->
+                <div class="profile-section" style="margin-top: 30px;">
+                    <div class="section-title">Settings</div>
+                    
+                    <div class="settings-item">
+                        <div class="settings-left">
+                            <div class="settings-icon">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <div class="settings-text">
+                                <div class="settings-label">Notifications</div>
+                                <div class="settings-description">Receive order updates</div>
+                            </div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="settings-item">
+                        <div class="settings-left">
+                            <div class="settings-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="settings-text">
+                                <div class="settings-label">Email Marketing</div>
+                                <div class="settings-description">Receive promotional emails</div>
+                            </div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="settings-item">
+                        <div class="settings-left">
+                            <div class="settings-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <div class="settings-text">
+                                <div class="settings-label">Two-Factor Auth</div>
+                                <div class="settings-description">Extra security for your account</div>
+                            </div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="settings-item">
+                        <div class="settings-left">
+                            <div class="settings-icon">
+                                <i class="fas fa-moon"></i>
+                            </div>
+                            <div class="settings-text">
+                                <div class="settings-label">Dark Mode</div>
+                                <div class="settings-description">Switch to dark theme</div>
+                            </div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Privacy & Security -->
+                <div class="profile-section" style="margin-top: 30px;">
+                    <div class="section-title">Privacy & Security</div>
+                    
+                    <div class="profile-item" onclick="openEditModal('password')">
+                        <div class="item-content">
+                            <div class="item-label">PASSWORD</div>
+                            <div class="item-value">••••••••</div>
+                        </div>
+                        <i class="fas fa-chevron-right item-arrow"></i>
+                    </div>
+
+                    <div class="profile-item" onclick="alert('Download your data')">
+                        <div class="item-content">
+                            <div class="item-label">DOWNLOAD DATA</div>
+                            <div class="item-value">Export your account data</div>
+                        </div>
+                        <i class="fas fa-chevron-right item-arrow"></i>
+                    </div>
+
+                    <div class="profile-item" onclick="alert('Delete account confirmation required')">
+                        <div class="item-content">
+                            <div class="item-label">DELETE ACCOUNT</div>
+                            <div class="item-value" style="color: var(--error-red);">Permanently delete your account</div>
+                        </div>
+                        <i class="fas fa-chevron-right item-arrow"></i>
+                    </div>
+                </div>
+
+                <!-- Logout Button (Mobile) -->
+                <div class="logout-section">
+                    <button class="logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+    <div class="modal" id="editModal">
+        <div class="modal-header">
+            <h3 class="modal-title" id="modalTitle">Edit</h3>
+            <button class="modal-close" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-content" id="modalContent">
+            <!-- Dynamic content will be inserted here -->
+        </div>
+        <div class="modal-actions">
+            <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+            <button class="btn btn-primary" onclick="saveModalData()">Save</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Changes saved successfully!</span>
+    </div>
+
+    <script>
+        // Profile data
+        let profileData = {
+            name: 'Carrie Sanders',
+            email: 'carrie_sanders@email.com',
+            phone: '+1 (555) 123-4567',
+            title: 'Principal Product Designer',
+            location: 'San Francisco, CA',
+            address: '123 Market Street, San Francisco, CA 94103',
+            secondaryAddress: 'Not set',
+            card: '•••• •••• •••• 4242'
+        };
+
+        let currentEditField = '';
+
+        // Open edit modal
+        function openEditModal(field) {
+            currentEditField = field;
+            const modal = document.getElementById('editModal');
+            const overlay = document.getElementById('modalOverlay');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalContent = document.getElementById('modalContent');
+
+            let content = '';
+
+            switch(field) {
+                case 'name':
+                    modalTitle.textContent = 'Edit Name';
+                    content = `
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-input" id="editInput" value="${profileData.name}">
+                        </div>
+                    `;
+                    break;
+                case 'email':
+                    modalTitle.textContent = 'Edit Email';
+                    content = `
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-input" id="editInput" value="${profileData.email}">
+                        </div>
+                    `;
+                    break;
+                case 'phone':
+                    modalTitle.textContent = 'Edit Phone';
+                    content = `
+                        <div class="form-group">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" class="form-input" id="editInput" value="${profileData.phone}">
+                        </div>
+                    `;
+                    break;
+                case 'title':
+                    modalTitle.textContent = 'Edit Title';
+                    content = `
+                        <div class="form-group">
+                            <label class="form-label">Job Title</label>
+                            <input type="text" class="form-input" id="editInput" value="${profileData.title}">
+                        </div>
+                    `;
+                    break;
+                case 'location':
+                    modalTitle.textContent = 'Edit Location';
+                    content = `
+                        <div class="form-group">
+                            <label class="form-label">Location</label>
+                            <input type="text" class="form-input" id="editInput" value="${profileData.location}">
+                        </div>
+                    `;
+                    break;
+                case 'address':
+                    modalTitle.textContent = 'Edit Address';
+                    content = `
+                        <div class="form-group">
+                            <label class="form-label">Default Shipping Address</label>
+                            <textarea class="form-textarea" id="editInput">${profileData.address}</textarea>
+                        </div>
+                    `;
+                    break;
+                case 'secondary-address':
+                    modalTitle.textContent = 'Add Secondary Address';
+                    content = `
+                        <div class="form-group">
+                            <label class="form-label">Secondary Shipping Address</label>
+                            <textarea class="form-textarea" id="editInput">${profileData.secondaryAddress !== 'Not set' ? profileData.secondaryAddress : ''}</textarea>
+                        </div>
+                    `;
+                    break;
+                case 'card':
+                    modalTitle.textContent = 'Edit Payment Method';
+                    content = `
+                        <div class="form-group">
+                            <label class="form-label">Card Number</label>
+                            <input type="text" class="form-input" id="editInput" placeholder="•••• •••• •••• ••••">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Cardholder Name</label>
+                            <input type="text" class="form-input" placeholder="John Doe">
+                        </div>
+                    `;
+                    break;
+                case 'password':
+                    modalTitle.textContent = 'Change Password';
+                    content = `
+                        <div class="form-group">
+                            <label class="form-label">Current Password</label>
+                            <input type="password" class="form-input" id="currentPassword">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">New Password</label>
+                            <input type="password" class="form-input" id="newPassword">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Confirm New Password</label>
+                            <input type="password" class="form-input" id="confirmPassword">
+                        </div>
+                    `;
+                    break;
+            }
+
+            modalContent.innerHTML = content;
+            overlay.classList.add('active');
+            modal.classList.add('active');
+        }
+
+        // Close modal
+        function closeModal() {
+            const modal = document.getElementById('editModal');
+            const overlay = document.getElementById('modalOverlay');
+            overlay.classList.remove('active');
+            modal.classList.remove('active');
+        }
+
+        // Save modal data
+        function saveModalData() {
+            const editInput = document.getElementById('editInput');
+            
+            if (editInput && editInput.value.trim()) {
+                switch(currentEditField) {
+                    case 'name':
+                        profileData.name = editInput.value;
+                        document.getElementById('displayName').textContent = editInput.value;
+                        document.getElementById('sidebarName').textContent = editInput.value;
+                        break;
+                    case 'email':
+                        profileData.email = editInput.value;
+                        document.getElementById('displayEmail').textContent = editInput.value;
+                        document.getElementById('sidebarEmail').textContent = editInput.value;
+                        break;
+                    case 'phone':
+                        profileData.phone = editInput.value;
+                        document.getElementById('displayPhone').textContent = editInput.value;
+                        break;
+                    case 'title':
+                        profileData.title = editInput.value;
+                        document.getElementById('displayTitle').textContent = editInput.value;
+                        break;
+                    case 'location':
+                        profileData.location = editInput.value;
+                        document.getElementById('displayLocation').textContent = editInput.value;
+                        break;
+                    case 'address':
+                        profileData.address = editInput.value;
+                        document.getElementById('displayAddress').textContent = editInput.value;
+                        break;
+                    case 'secondary-address':
+                        profileData.secondaryAddress = editInput.value || 'Not set';
+                        document.getElementById('displaySecondaryAddress').textContent = profileData.secondaryAddress;
+                        break;
+                }
+                
+                closeModal();
+                showToast('Changes saved successfully!');
+            }
+        }
+
+        // Open photo modal
+        function openPhotoModal() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        document.getElementById('mainProfilePhoto').src = event.target.result;
+                        document.getElementById('sidebarProfilePhoto').src = event.target.result;
+                        showToast('Profile photo updated!');
+                    };
+                    reader.readAsDataURL(file);
+                }
+            };
+            input.click();
+        }
+
+        // Save profile
+        function saveProfile() {
+            showToast('Profile saved successfully!');
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1500);
+        }
+
+        // Logout
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                showToast('Logging out...');
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1500);
+            }
+        }
+
+        // Show toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.textContent = message;
+            toast.classList.add('active');
+            setTimeout(() => {
+                toast.classList.remove('active');
+            }, 3000);
+        }
+
+        // Responsive sidebar display
+        function handleResize() {
+            const sidebar = document.querySelector('.profile-sidebar');
+            const desktopTitle = document.querySelector('.desktop-page-title');
+            if (window.innerWidth >= 768) {
+                sidebar.style.display = 'block';
+                desktopTitle.style.display = 'block';
+            } else {
+                sidebar.style.display = 'none';
+                desktopTitle.style.display = 'none';
+            }
+        }
+
+        // Initial check and event listener
+        handleResize();
+        window.addEventListener('resize', handleResize);
+    </script>
+</body>
+</html>
